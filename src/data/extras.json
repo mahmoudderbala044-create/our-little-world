@@ -1,0 +1,89 @@
+{
+"followups": {
+  "any": [
+    ["ليه ده مهم بالنسبالك؟","Why is this important to you?"],
+    ["{تقدر تحكيلي|تقدري تحكيلي} أكتر عن ده؟","Can you tell me more about that?"],
+    ["ده كان رأيك على طول ولا اتغير مع الوقت؟","Has this always been your view, or did it change over time?"],
+    ["في حاجة {عايزني|عايزاني} أفهمها عن ده؟","Is there something you'd like me to understand about this?"],
+    ["إيه الإحساس اللي جالك وإنت{|ي} {بتكتب|بتكتبي} الإجابة؟","What did you feel while writing your answer?"],
+    ["إيه اللي ممكن أعمله عشان ده يبقى أحسن؟","What could I do to make this better?"]
+  ],
+  "value": [["مين علّمك القيمة دي؟","Who taught you this value?"],["إمتى القيمة دي اتحطت في اختبار؟","When was this value put to the test?"],["{تحب|تحبي} نعيش بيها في بيتنا إزاي؟","How would you like us to live by it at home?"]],
+  "emotion": [["الإحساس ده بيجيلك كتير؟","Do you feel this often?"],["إيه اللي بيساعدك تعدّي الإحساس ده؟","What helps you get through this feeling?"],["لو حسيت كده تاني، {تحب|تحبي} أعمل إيه؟","If you feel this way again, what would you like me to do?"],["إمتى أول مرة حسيت الإحساس ده؟","When did you first feel this way?"]],
+  "happy": [["إمتى آخر مرة حسيت بالفرحة دي؟","When did you last feel this joy?"],["إزاي نخلّي الحاجة دي تحصل أكتر؟","How can we make this happen more often?"],["مين كان معاك في أحلى مرة؟","Who was with you the best time it happened?"]],
+  "growth": [["إيه اللي ساعدك تتغير{|ي}؟","What helped you change?"],["{فخور|فخورة} بنفسك في ده؟","Are you proud of yourself for this?"],["إيه الخطوة الجاية؟","What's the next step?"]],
+  "rare": [["أول مرة {تقول|تقولي} ده لحد؟","Is this the first time you've told anyone?"],["إيه اللي خلّاك {تقوله|تقوليه} النهارده؟","What made you share it today?"],["ده بيأثر عليك لحد دلوقتي؟","Does it still affect you today?"]],
+  "love": [["إمتى آخر مرة حسيت بده معايا؟","When did you last feel this with me?"],["إيه حاجة صغيرة أقدر أعملها بكرة في ده؟","What small thing could I do tomorrow about this?"],["ده بيفرق معاك قد إيه من واحد لعشرة؟","From one to ten, how much does this matter to you?"]],
+  "rel": [["إزاي نقدر نتفق على ده؟","How could we agree on this?"],["ده حصل قبل كده بينا؟","Has this happened between us before?"],["إيه اللي {محتاجه|محتاجاه} مني بالظبط؟","What exactly do you need from me?"],["إزاي نعرف إننا بنتحسن فيه؟","How will we know we're improving at this?"]],
+  "pref": [["من إمتى {بتحب|بتحبي} ده؟","Since when have you liked this?"],["في حاجة قريبة منه {بتحبها|بتحبيها} كمان؟","Is there something similar you also love?"],["نجرّبه سوا قريب؟","Shall we try it together soon?"]],
+  "fun": [["طب وبعدين حصل إيه؟ 😄","And then what happened? 😄"],["مين تاني يعرف الحكاية دي؟","Who else knows this story?"],["لو حصلت تاني {هتعمل|هتعملي} إيه؟","If it happened again, what would you do?"]],
+  "child": [["كنت {عايش|عايشة} فين ساعتها؟","Where were you living then?"],["مين كان أقرب حد ليك وقتها؟","Who was closest to you back then?"],["الطفل اللي جواك محتاج يسمع إيه دلوقتي؟","What does your inner child need to hear now?"]],
+  "family": [["أهلك يعرفوا إنك {شايف|شايفة} كده؟","Does your family know you see it this way?"],["{تحب|تحبي} ناخد الحاجة دي معانا لبيتنا؟","Would you like us to bring this into our home?"],["مين في عيلتك أكتر واحد شبهك في ده؟","Who in your family is most like you in this?"]],
+  "memory": [["لو {تقدر ترجع|تقدري ترجعي} اللحظة دي، {هتغير|هتغيري} حاجة؟","If you could go back to that moment, would you change anything?"],["{فاكر|فاكرة} الريحة أو الصوت أو الجو ساعتها؟","Do you remember the smell, sound or atmosphere then?"],["إيه أكتر تفصيلة لسه في بالك؟","Which detail is still on your mind?"]],
+  "lesson": [["لو صاحبك عدّى بنفس الموقف، {هتقوله|هتقوليله} إيه؟","If a friend went through the same, what would you tell them?"],["الدرس ده لسه {ماشي|ماشية} بيه؟","Do you still live by this lesson?"],["الموقف ده غيّر فيك إيه بالظبط؟","What exactly did it change in you?"]],
+  "dream": [["إيه أول خطوة صغيرة ناحية الحلم ده؟","What's one small first step towards this dream?"],["إيه اللي موقّفك؟","What's holding you back?"],["إزاي أقدر أساعدك فيه؟","How can I help you with it?"]],
+  "fear": [["الخوف ده بيزيد ولا بيقل مع الوقت؟","Is this fear growing or shrinking over time?"],["إيه أسوأ وأحسن حاجة ممكن تحصل؟","What's the worst and best that could happen?"],["{تحب|تحبي} أطمّنك إزاي لما يجيلك؟","How would you like me to reassure you when it comes?"]],
+  "future": [["نحط لده ميعاد تقريبي؟","Shall we give this a rough date?"],["إيه أول حاجة نقدر نبدأ بيها السنة دي؟","What could we start with this year?"],["إيه اللي ممكن يخلي ده صعب؟ ونتعامل معاه إزاي؟","What could make this hard, and how would we handle it?"]]
+},
+"discuss": [
+  ["إيه اللي فاجئك في إجابة {P}؟","What surprised you in {P}'s answer?"],
+  ["في نقطة واحدة اتفقنا فيها؟ وفي نقطة اختلفنا؟","Where did we agree, and where did we differ?"],
+  ["{P} محتاج{ة|} إيه في الموقف ده وما فكرتش فيه قبل كده؟","What might {P} need in this situation that you hadn't thought of?"],
+  ["لو الموقف ده حصل بجد، نتفق من دلوقتي على إيه؟","If this really happened, what could we agree on now?"],
+  ["إيه الكلمة اللي لو اتقالت في الموقف ده تفرق جدًا؟","Which words would make a real difference in this situation?"],
+  ["كل واحد يقول جملة واحدة: فهمت عنك إيه النهارده؟","Each say one sentence: what did I understand about you today?"],
+  ["إيه اللي بيأثر على رد فعلنا: طريقة تربيتنا، تجاربنا، ولا مودنا ساعتها؟","What shapes our reactions here: upbringing, past experiences, or mood?"],
+  ["لو بدّلنا الأماكن، رد فعل مين كان هيريحك أكتر؟","If we swapped places, whose reaction would comfort you more?"]
+],
+"surprise": [
+  ["مجاملة","Compliment","وجودك بيخلّي أي يوم عادي أحلى."," Your presence makes any ordinary day better."],
+  ["مجاملة","Compliment","ضحكتك من أحلى الحاجات اللي بشوفها.","Your laugh is one of the loveliest things I see."],
+  ["مجاملة","Compliment","{إنت شخص|إنتي شخص} بيطمّن، حتى من غير ما {تتكلم|تتكلمي}.","You're comforting, even without saying a word."],
+  ["مجاملة","Compliment","بحب طريقتك وإنت{|ي} {بتتحمس|بتتحمسي} لحاجة.","I love how you light up when you're excited."],
+  ["مجاملة","Compliment","قلبك أطيب مما {بتتخيل|بتتخيلي}.","Your heart is kinder than you imagine."],
+  ["مجاملة","Compliment","بتعلّم منك حاجات كتير من غير ما {تقصد|تقصدي}.","I learn so much from you without you even trying."],
+  ["مجاملة","Compliment","إنت{|ي} أحلى صدفة في حياتي.","You're the most beautiful coincidence in my life."],
+  ["مجاملة","Compliment","صوتك وهو هادي بيريّحني جدًا.","Your calm voice soothes me so much."],
+  ["مجاملة","Compliment","{شاطر|شاطرة} في حاجات كتير، وأنا {شايفها|شايفاها} كلها.","You're good at so many things, and I see them all."],
+  ["مجاملة","Compliment","بحس إني في البيت لما {بتكلمني|بتكلميني}.","I feel at home when you talk to me."],
+  ["مجاملة","Compliment","طريقتك في الاهتمام بالتفاصيل مش عادية.","The way you care about details is extraordinary."],
+  ["مجاملة","Compliment","{إنت|إنتي} أقوى مما {فاكر|فاكرة}.","You're stronger than you think."],
+  ["تحدّي","Challenge","ابعت{|ي} لـ{P} صورة قديمة ليكم واكتب{|ي} تحتها ذكرى.","Send {P} an old photo of you two with a memory written under it."],
+  ["تحدّي","Challenge","قول{|ي} لـ{P} تلات حاجات {بتحبها|بتحبيها} فيه{ا|} من غير تفكير.","Tell {P} three things you love about them, without thinking."],
+  ["تحدّي","Challenge","{اختار|اختاري} أغنية تعبّر عن مشاعرك النهارده و{ابعتها|ابعتيها} لـ{P}.","Pick a song that captures how you feel today and send it to {P}."],
+  ["تحدّي","Challenge","{اكتب|اكتبي} لـ{P} رسالة \"افتح لما...\" وخبّيها في Love Notes.","Write {P} an 'open when…' note and leave it in Love Notes."],
+  ["تحدّي","Challenge","دقيقة كاملة {بصّوا|بصّوا} لعيون بعض في مكالمة فيديو من غير كلام.","Look into each other's eyes for one full minute on a video call, no talking."],
+  ["تحدّي","Challenge","{خطّط|خطّطي} لـ{P} مفاجأة صغيرة الأسبوع ده من غير ما [يعرف|تعرف].","Plan a small surprise for {P} this week without them knowing."],
+  ["تحدّي","Challenge","{اسأل|اسألي} {P}: إيه حاجة نفسك أعملها عشانك النهارده؟ و{نفّذها|نفّذيها}.","Ask {P}: what's one thing I can do for you today? Then do it."],
+  ["تحدّي","Challenge","كل واحد يحكي أطرف موقف حصله الأسبوع ده.","Each share the funniest thing that happened this week."],
+  ["تحدّي","Challenge","{اعمل|اعملي} لـ{P} قايمة بخمس حاجات صغيرة بتفرّحه{ا|}.","Make {P} a list of five small things that make them happy."],
+  ["تحدّي","Challenge","{سجّل|سجّلي} فويس نوت لـ{P} فيه دعوة حلوة.","Record a voice note for {P} with a heartfelt prayer."],
+  ["تحدّي","Challenge","{اختار|اختاري} اسم دلع جديد لـ{P} و{قوله|قوليه} النهارده.","Choose a new pet name for {P} and use it today."],
+  ["تحدّي","Challenge","اتفقوا على حاجة واحدة جديدة تعملوها سوا الشهر ده.","Agree on one new thing to do together this month."]
+],
+"compliments": [
+  ["وجودك بيخلّي يومي أحلى.","You make my day better."],
+  ["{فخورة|فخور} بيك جدًا.","I'm so proud of you."],
+  ["شكرًا إنك في حياتي.","Thank you for being in my life."],
+  ["ضحكتك بتفرّحني.","Your laugh makes me happy."],
+  ["{إنت|إنتي} أحلى حاجة حصلتلي.","You're the best thing that happened to me."],
+  ["{وحشتني|وحشتيني} حتى وإنت{|ي} قدامي.","I miss you even when you're right here."],
+  ["{بحس|بحس} بالأمان معاك.","I feel safe with you."],
+  ["بحب طريقة تفكيرك.","I love the way you think."],
+  ["قلبك طيب ونضيف.","You have a kind, pure heart."],
+  ["أنا محظوظ{ة|} بيك.","I'm lucky to have you."]
+],
+"moods": [
+  ["😌","رايق{|ة}","Calm"],["🥰","مشتاق{|ة}","Missing you"],["😴","تعبان{|ة}","Tired"],["😄","مبسوط{|ة}","Happy"],["😔","زعلان{|ة} شوية","A bit down"],["🤯","مضغوط{|ة}","Stressed"]
+],
+"openWhen": [
+  ["افتح{|ي} لما {تكون زعلان|تكوني زعلانة}","Open when you're sad"],
+  ["افتح{|ي} لما {توحشني|توحشيني}","Open when you miss me"],
+  ["افتح{|ي} لما {تحتاج|تحتاجي} تضحك{|ي}","Open when you need a laugh"],
+  ["افتح{|ي} لما {تشك|تشكي} في نفسك","Open when you doubt yourself"],
+  ["افتح{|ي} لما مش {تعرف تنام|تعرفي تنامي}","Open when you can't sleep"],
+  ["افتح{|ي} في عيد ميلادك","Open on your birthday"],
+  ["افتح{|ي} لما نتخانق","Open when we've argued"],
+  ["افتح{|ي} دلوقتي","Open now"]
+]
+}
