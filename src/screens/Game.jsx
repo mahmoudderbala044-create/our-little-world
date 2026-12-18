@@ -4,6 +4,7 @@ import { BANK, EXTRAS, JOURNAL_CATS, LOVE_LANGS, PLAYERS, allQuestions, followup
 import { stepInfo, useRounds, useWorld } from '../store';
 import { Envelope, Icon, Modal, TopBar } from '../ui';
 import { QuestionEditor, useDeleteQuestion } from './Bank';
+import { ChatButton } from './Chat';
 
 const FRESH = 3 * 3600e3;
 
@@ -167,7 +168,7 @@ function Intro({ g }) {
   const und = ratings.length ? Math.round((ratings.reduce((a, b) => a + b.data.v, 0) / ratings.length) * 100) : null;
   return (
     <main className="page">
-      <TopBar title={g[lang]} />
+      <TopBar title={g[lang]} right={<ChatButton />} />
       <div className="intro-hero" style={{ '--h1': g.hue[0], '--h2': g.hue[1] }}>
         <span className="gt-icon big"><Icon name={g.id} size={44} /></span>
         <p>{lang === 'ar' ? g.sar : g.sen}</p>
@@ -257,10 +258,11 @@ function Round({ g, round }) {
 
   return (
     <main className="page round">
-      <TopBar title={g[lang]} right={
+      <TopBar title={g[lang]} right={<>
+        <ChatButton />
         <button className={'icon-btn ' + (fav ? 'starred' : '')} aria-label={t('fav')} onClick={() => fav ? deleteItem(fav.id) : addItem('fav', { game: g.id, qi: round.qi }, favKey)}>
           <Icon name="star" fill={!!fav} />
-        </button>} />
+        </button></>} />
       <div className="q-card" data-q={round.game + ':' + round.qi + ':' + round.step} style={{ '--h1': g.hue[0], '--h2': g.hue[1] }} key={round.id}>
         <div className="q-meta">
           <span className="chip soft">{q.level} · {lvlName}</span>

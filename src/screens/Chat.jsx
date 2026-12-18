@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useWorld } from '../store';
-import { Icon, TopBar } from '../ui';
+import { gameById } from '../lib/content';
+import { Icon, Modal, TopBar } from '../ui';
 
 const QUICK = ['❤️', '🥰', '😂', '🤗', '🌷', '✨'];
 
@@ -16,8 +17,8 @@ export function useChatInfo() {
   }, [items, me, partner]);
 }
 
-export default function Chat() {
-  const { t, me, partner, name, addItem, updateItem, deleteItem, signal, typing, lang } = useWorld();
+export default function Chat({ embedded = false }) {
+  const { t, me, partner, name, addItem, updateItem, deleteItem, signal, typing, lang, rs, go } = useWorld();
   const { msgs, myRead, theirRead } = useChatInfo();
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -49,10 +50,18 @@ export default function Chat() {
   const myLast = [...msgs].reverse().find(m => m.author === me);
   const seen = myLast && theirRead && theirRead.data.at >= myLast.created_at;
 
+  const r = rs.state?.round;
+  const active = !embedded && r && Date.now() - (r.at || 0) < 3 * 3600e3 ? gameById(r.game) : null;
   let lastDay = '';
+  const Wrap = embedded ? 'div' : 'main';
   return (
-    <main className="page chat">
-      <TopBar title={t('chat') + ' 💬'} back={null} />
+    <Wrap className={embedded ? 'chat embedded' : 'page chat'}>
+      {!embedded && <TopBar title={t('chat') + ' 💬'} back={null} />}
+      {active && (
+        <button className="back-to-game" onClick={() => go('game', active.id)}>
+          <Icon name={active.id} size={18} /> {t('backToGame', { game: active[lang] })}
+        </button>
+      )}
       <div className="chat-list">
         {msgs.length === 0 && <div className="empty"><Icon name="chat" size={40} /><p>{t('chatEmpty')}</p></div>}
         {msgs.map(m => {
@@ -90,6 +99,25 @@ export default function Chat() {
           <button className="chat-send" disabled={!text.trim() || busy} aria-label={t('send')}><Icon name="send" size={20} /></button>
         </form>
       </div>
-    </main>
+    </Wrap>
+  );
+}
+
+// chat on top of any screen (used inside the games), closing it returns to the same spot
+export function ChatButton() {
+  const { t, nav } = useWorld();
+  const { unread } = useChatInfo();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [nav.name, nav.arg]);
+  useEffect(() => { document.body.dataset.chatOpen = open ? '1' : ''; }, [open]);
+  return (
+    <>
+      <button className="icon-btn chat-open" aria-label={t('chat')} title={t('chat')} onClick={() => setOpen(true)}>
+        <Icon name="chat" />{unread > 0 && !open && <em className="badge">{unread > 9 ? '9+' : unread}</em>}
+      </button>
+      <Modal open={open} onClose={() => setOpen(false)} title={t('chat') + ' 💬'} className="chat-sheet">
+        <Chat embedded />
+      </Modal>
+    </>
   );
 }

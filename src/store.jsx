@@ -201,7 +201,7 @@ export function WorldProvider({ children }) {
 
   chatToast.current = p => {
     const r = p.new;
-    if (p.eventType !== 'INSERT' || !r || r.kind !== 'msg' || r.ref !== 'chat' || r.author !== partner || navRef.current.name === 'chat') return;
+    if (p.eventType !== 'INSERT' || !r || r.kind !== 'msg' || r.ref !== 'chat' || r.author !== partner || navRef.current.name === 'chat' || document.body.dataset.chatOpen === '1') return;
     showToast('💬 ' + name(partner) + ': ' + String(r.data.text).slice(0, 60), { label: t('openChat'), run: () => go('chat') });
   };
 

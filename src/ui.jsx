@@ -77,7 +77,7 @@ export function FloatingBits() {
   );
 }
 
-export function Modal({ open, onClose, children, title }) {
+export function Modal({ open, onClose, children, title, className = '' }) {
   useEffect(() => {
     if (!open) return;
     const k = e => e.key === 'Escape' && onClose?.();
@@ -87,7 +87,7 @@ export function Modal({ open, onClose, children, title }) {
   if (!open) return null;
   return createPortal(
     <div className="modal-back" onClick={onClose}>
-      <div className="modal" role="dialog" aria-modal="true" onClick={e => e.stopPropagation()}>
+      <div className={'modal ' + className} role="dialog" aria-modal="true" onClick={e => e.stopPropagation()}>
         <div className="modal-head">
           <h3>{title}</h3>
           <button className="icon-btn" onClick={onClose} aria-label="close"><Icon name="close" /></button>

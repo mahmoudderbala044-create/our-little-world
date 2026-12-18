@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { dailySet, gameById, question, todayStr } from '../lib/content';
 import { stepInfo, useRounds, useWorld } from '../store';
 import { AnswerCard, AnswerInput, Followups, StatusLine } from './Game';
+import { ChatButton } from './Chat';
 import { Icon, TopBar } from '../ui';
 
 const KIND = {
@@ -94,7 +95,7 @@ export default function Daily() {
   }, [doneCount]);
   return (
     <main className="page daily">
-      <TopBar title={t('daily')} />
+      <TopBar title={t('daily')} right={<ChatButton />} />
       <div className="daily-progress"><b>{doneCount}/5</b><i><span style={{ width: doneCount * 20 + '%' }} /></i></div>
       {doneCount === 5 && <p className="celebrate-line">{t('dailyDoneMsg')}</p>}
       {set.map((it, i) => (
