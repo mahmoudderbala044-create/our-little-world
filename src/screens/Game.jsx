@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { load, save } from '../lib/backend';
+import { api, load, save } from '../lib/backend';
 import { BANK, EXTRAS, JOURNAL_CATS, LOVE_LANGS, PLAYERS, followups, gameById, levelNames, other, question, shuffle, todayStr } from '../lib/content';
 import { stepInfo, useRounds, useWorld } from '../store';
 import { Envelope, Icon, Modal, TopBar } from '../ui';
@@ -315,7 +315,7 @@ function Round({ g, round }) {
 }
 
 function Reveal({ g, round, q, s, qText, setDisc }) {
-  const { me, partner, t, tx, name, lang, items, addItem, showToast } = useWorld();
+  const { me, partner, t, tx, name, lang, items, addItem, showToast, room } = useWorld();
   const mode = g.mode;
   const myT = s.myAns, thT = s.theirAns;
   const memId = round.id + ':0';
@@ -393,7 +393,8 @@ function Reveal({ g, round, q, s, qText, setDisc }) {
           <Icon name="dream" size={16} /> {t('toDreams')}</button></div>
       )}
       {g.id === 'g8' && round.step === 1 && (
-        <div className="save-row"><button className="chip-btn" onClick={async () => { const m0 = mem[memId]?.ans || {};
+        <div className="save-row"><button className="chip-btn" onClick={async () => { let m0 = mem[memId]?.ans;
+          if (!m0) { m0 = {}; (await api.answers(room, [memId])).forEach(r => { m0[r.player] = r.content; }); }
           const line = p => [m0[p]?.text, p === me ? myT.text : thT.text].filter(Boolean).join(' — ');
           await addItem('timeline', { date: todayStr(), title: qText, text: [me, partner].map(p => line(p) && `${name(p)}: ${line(p)}`).filter(Boolean).join('\n\n') }); showToast(t('saved')); }}>
           <Icon name="timeline" size={16} /> {t('toTimeline')}</button></div>
