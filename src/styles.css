@@ -331,3 +331,11 @@ textarea{line-height:1.7}
 .games-played{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px 0}
 .games-played .chip{color:var(--ink)}
 .waiting h1{margin-top:14px}
+
+/* music */
+.music-btn{position:fixed;z-index:30;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline-end:14px;height:40px;min-width:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--card2);color:var(--muted);display:flex;align-items:center;gap:6px;box-shadow:var(--shadow);backdrop-filter:blur(10px)}
+.music-btn.on{color:var(--rose)}
+.eq{display:flex;gap:2px;align-items:flex-end;height:14px}
+.eq i{width:3px;background:var(--rose);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:.2s}.eq i:nth-child(3){animation-delay:.4s}
+@keyframes eq{0%,100%{height:4px}50%{height:14px}}

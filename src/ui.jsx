@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { PLAYERS } from './lib/content';
+import { isPlaying, startMusic, stopMusic } from './lib/music';
 import { useWorld } from './store';
 
 const P = {
@@ -179,4 +180,30 @@ export function Copy({ text, label }) {
 export function useOnlineMap() {
   const { presence, me, partner } = useWorld();
   return { [me]: true, [partner]: !!presence[partner] };
+}
+
+// background music: starts on the first tap (browsers block autoplay), pauses when the app is hidden
+export function MusicButton() {
+  const { music, setMusic, t } = useWorld();
+  const [on, setOn] = useState(false);
+  useEffect(() => {
+    if (!music) { stopMusic(); setOn(false); return; }
+    const go = () => { if (document.visibilityState === 'visible') startMusic().then(() => setOn(isPlaying())); };
+    const first = () => { go(); removeEventListener('pointerdown', first); };
+    addEventListener('pointerdown', first);
+    const vis = () => (document.visibilityState === 'visible' ? go() : (stopMusic(), setOn(false)));
+    document.addEventListener('visibilitychange', vis);
+    go();
+    return () => { removeEventListener('pointerdown', first); document.removeEventListener('visibilitychange', vis); };
+  }, [music]);
+  return (
+    <button className={'music-btn ' + (music && on ? 'on' : '')} aria-pressed={music} aria-label={t('music')} title={t('music')}
+      onClick={e => { e.stopPropagation(); setMusic(!music); }}>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z" />
+        {!music && <path d="M3 3l18 18" />}
+      </svg>
+      {music && on && <span className="eq"><i /><i /><i /></span>}
+    </button>
+  );
 }

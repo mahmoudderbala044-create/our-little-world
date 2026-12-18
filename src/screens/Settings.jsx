@@ -5,7 +5,7 @@ import { useRounds, useWorld } from '../store';
 import { Copy, Icon, Modal, TopBar } from '../ui';
 
 export default function Settings() {
-  const { t, tx, lang, setLang, motion, setMotion, session, me, members, name, items, leave, go, room } = useWorld();
+  const { t, tx, lang, setLang, motion, setMotion, music, setMusic, session, me, members, name, items, leave, go, room } = useWorld();
   const [showSeat, setShowSeat] = useState(false);
   const [confirm, setConfirm] = useState(false);
   const base = location.origin + location.pathname;
@@ -21,6 +21,9 @@ export default function Settings() {
             <button className={lang === 'ar' ? 'on' : ''} onClick={() => setLang('ar')}>العربية</button>
             <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')}>English</button>
           </div>
+        </div>
+        <div className="set-row"><span>{t('music')}</span>
+          <button className={'switch ' + (music ? 'on' : '')} role="switch" aria-checked={music} onClick={() => setMusic(!music)}><i /></button>
         </div>
         <div className="set-row"><span>{t('motion')}</span>
           <button className={'switch ' + (motion ? 'on' : '')} role="switch" aria-checked={motion} onClick={() => setMotion(!motion)}><i /></button>

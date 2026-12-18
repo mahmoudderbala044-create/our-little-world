@@ -22,6 +22,7 @@ function mergeItem(list, p) {
 export function WorldProvider({ children }) {
   const [lang, setLangS] = useState(load('lang', 'ar'));
   const [motion, setMotionS] = useState(load('motion', !matchMedia('(prefers-reduced-motion: reduce)').matches));
+  const [music, setMusicS] = useState(load('music', true));
   const [phase, setPhase] = useState('loading');
   const [bootError, setBootError] = useState('');
   const [session, setSession] = useState(load('session', null));
@@ -64,6 +65,7 @@ export function WorldProvider({ children }) {
   }, [lang, motion]);
   const setLang = l => { setLangS(l); save('lang', l); };
   const setMotion = m => { setMotionS(m); save('motion', m); };
+  const setMusic = m => { setMusicS(m); save('music', m); };
 
   const showToast = useCallback((text, action) => {
     setToast({ text, action, id: uid() });
@@ -262,7 +264,7 @@ export function WorldProvider({ children }) {
     s.round?.id === round.id && s.round.step === round.step ? { ...s, round: { ...s.round, step: round.step + 1 } } : null), [setRoomState]);
 
   const value = {
-    lang, setLang, motion, setMotion, phase, entered, markEntered, bootError, session, me, partner, room, name, ctx, t, tx,
+    lang, setLang, motion, setMotion, music, setMusic, phase, entered, markEntered, bootError, session, me, partner, room, name, ctx, t, tx,
     members, presence, rs, items, conn, online, ansTick, typing, toast, setToast, showToast, nav, go,
     enter, leave, refresh, signal, setRoomState, addItem, updateItem, deleteItem, subject, answer, startRound, nextStep,
   };

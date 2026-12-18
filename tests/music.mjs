@@ -1,0 +1,11 @@
+import { chromium } from '@playwright/test';
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox','--autoplay-policy=no-user-gesture-required'] });
+const p = await (await b.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+const errs=[]; p.on('pageerror', e => errs.push(e.message));
+await p.goto('http://127.0.0.1:4173/'); await p.waitForSelector('.music-btn');
+await p.mouse.click(200, 400); await p.waitForTimeout(2500);
+console.log('playing:', await p.locator('.music-btn.on').count() === 1);
+await p.screenshot({ path: 'shots/music.png' });
+await p.click('.music-btn'); await p.waitForTimeout(500);
+console.log('stopped:', await p.locator('.music-btn.on').count() === 0, 'errors:', errs);
+await b.close();

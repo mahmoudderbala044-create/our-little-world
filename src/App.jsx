@@ -1,6 +1,6 @@
 import React from 'react';
 import { useWorld } from './store';
-import { BottomNav, ConnBanner, FloatingBits, Toast } from './ui';
+import { BottomNav, ConnBanner, FloatingBits, MusicButton, Toast } from './ui';
 import { BootError, Setup, Waiting, Welcome } from './screens/Start';
 import Home from './screens/Home';
 import Game from './screens/Game';
@@ -41,6 +41,7 @@ export default function App() {
       <ConnBanner />
       <div className="screen" key={nav.name + (nav.arg || '') + phase}><Screen /></div>
       {inRoom && <BottomNav />}
+      <MusicButton />
       <Toast />
     </div>
   );
