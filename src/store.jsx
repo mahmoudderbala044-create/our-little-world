@@ -261,7 +261,7 @@ export function WorldProvider({ children }) {
       const needsLead = ['guess', 'story', 'memory'].includes(g.mode);
       const prevLead = s.lead?.[gameId];
       const lead = needsLead ? opts.lead || (prevLead ? other(prevLead) : me) : null;
-      const cap = Math.floor(BANK[gameId].length * 0.6);
+      const cap = Math.floor(BANK[gameId].length * 0.9);
       if (qi == null) return null;
       made = { id: uid(), game: gameId, qi, level, step: 0, lead, startedBy: me, at: Date.now(), seed: uid() };
       return {

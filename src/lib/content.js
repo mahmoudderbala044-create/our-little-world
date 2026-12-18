@@ -99,20 +99,13 @@ export function shuffle(arr, seed) {
   return a;
 }
 
-// pick a question: chosen level or a mixed mode that slowly goes deeper
-export function pickQuestion(game, level, used = [], played = 0) {
-  let lv = level;
-  if (level === 'mix') {
-    const base = Math.min(5, 1 + Math.floor(played / 3));
-    const roll = Math.random();
-    lv = Math.max(1, Math.min(5, roll < 0.6 ? base : roll < 0.85 ? base - 1 : base + 1));
-  }
+// pick a question: a chosen level, or 'mix' = fully random across ALL questions of every level
+export function pickQuestion(game, level, used = []) {
   const usedSet = new Set(used);
   const all = allQuestions(game);
-  let pool = all.filter(q => q.level === lv && !usedSet.has(q.qi));
-  if (!pool.length) pool = all.filter(q => q.level === lv);
-  if (!pool.length) pool = all.filter(q => !usedSet.has(q.qi));
-  if (!pool.length) pool = all;
+  const inLevel = level === 'mix' ? all : all.filter(q => q.level === level);
+  let pool = inLevel.filter(q => !usedSet.has(q.qi));
+  if (!pool.length) pool = inLevel.length ? inLevel : all;
   return pool.length ? pool[Math.floor(Math.random() * pool.length)].qi : 0;
 }
 
