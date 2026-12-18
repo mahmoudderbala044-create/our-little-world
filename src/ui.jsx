@@ -111,13 +111,16 @@ export function TopBar({ title, back = 'home', right }) {
 }
 
 export function BottomNav() {
-  const { nav, go, t } = useWorld();
-  const tabs = [['home', 'home'], ['journal', 'journal'], ['notes', 'notes'], ['timeline', 'timeline'], ['settings', 'settings']];
+  const { nav, go, t, items, me, partner } = useWorld();
+  const read = items.find(i => i.kind === 'msg' && i.ref === 'chat-read' && i.author === me);
+  const unread = items.filter(i => i.kind === 'msg' && i.ref === 'chat' && i.author === partner && (!read || i.created_at > read.data.at)).length;
+  const tabs = [['home', 'home'], ['chat', 'chat'], ['journal', 'journal'], ['notes', 'notes'], ['settings', 'settings']];
   return (
     <nav className="bottomnav">
       {tabs.map(([id, ic]) => (
         <button key={id} className={nav.name === id ? 'on' : ''} onClick={() => go(id)}>
-          <Icon name={ic} size={21} /><span>{t(id)}</span>
+          <span className="nav-ic"><Icon name={ic} size={21} />{id === 'chat' && unread > 0 && nav.name !== 'chat' && <em className="badge">{unread > 9 ? '9+' : unread}</em>}</span>
+          <span>{t(id)}</span>
         </button>
       ))}
     </nav>

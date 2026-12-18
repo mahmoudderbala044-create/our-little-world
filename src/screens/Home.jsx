@@ -140,6 +140,7 @@ export default function Home() {
 
       <div className="quick">
         <button onClick={() => setBox(true)}><Icon name="gift" /><span>{t('surprise')}</span></button>
+        <button onClick={() => go('timeline')}><Icon name="timeline" /><span>{t('timeline')}</span></button>
         <button onClick={() => go('dreams')}><Icon name="dream" /><span>{t('dreams')}</span></button>
         <button onClick={() => go('favorites')}><Icon name="star" /><span>{t('favorites')}</span></button>
         <button onClick={() => go('summary')}><Icon name="chat" /><span>{t('summary')}</span></button>

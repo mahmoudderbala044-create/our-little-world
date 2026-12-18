@@ -40,6 +40,9 @@ export function WorldProvider({ children }) {
   const [enteredMap, setEnteredMap] = useState(load('entered', {}));
   const [rtKey, setRtKey] = useState(0);
   const chan = useRef(null);
+  const navRef = useRef(nav);
+  navRef.current = nav;
+  const chatToast = useRef(null);
   const rsRef = useRef(rs);
   rsRef.current = rs;
 
@@ -146,7 +149,7 @@ export function WorldProvider({ children }) {
         if (p.t === 'items') api.items(room).then(it => alive && setItems(it)).catch(() => {});
       },
       state: row => setRs(prev => (row.version >= prev.version ? row : prev)),
-      item: p => setItems(prev => mergeItem(prev, p)),
+      item: p => { setItems(prev => mergeItem(prev, p)); chatToast.current?.(p); },
       answers: () => setAnsTick(x => x + 1),
       members: () => api.members(room).then(m => alive && setMembers(m)).catch(() => {}),
       status: s => alive && setConn(s),
@@ -189,6 +192,12 @@ export function WorldProvider({ children }) {
       showToast(t('partnerPlaying', { game: g[lang] }), { label: t('joinRound'), run: () => go('game', r.game) });
     }
   }, [rs.state?.round?.id, rs.room_id]);
+
+  chatToast.current = p => {
+    const r = p.new;
+    if (p.eventType !== 'INSERT' || !r || r.kind !== 'msg' || r.ref !== 'chat' || r.author !== partner || navRef.current.name === 'chat') return;
+    showToast('💬 ' + name(partner) + ': ' + String(r.data.text).slice(0, 60), { label: t('openChat'), run: () => go('chat') });
+  };
 
   useEffect(() => { if (heartTick) showToast('💗 ' + name(partner)); }, [heartTick]);
 

@@ -28,7 +28,7 @@ export default function Timeline() {
   const list = items.filter(i => i.kind === 'timeline').sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
   return (
     <main className="page">
-      <TopBar title={t('timeline')} back={null} right={<button className="icon-btn" aria-label={t('add')} onClick={() => setForm({})}><Icon name="plus" /></button>} />
+      <TopBar title={t('timeline')} right={<button className="icon-btn" aria-label={t('add')} onClick={() => setForm({})}><Icon name="plus" /></button>} />
       {list.length === 0 && <div className="empty"><Icon name="timeline" size={40} /><p>{t('timelineAdd')}</p></div>}
       <ol className="timeline">
         {list.map(e => (

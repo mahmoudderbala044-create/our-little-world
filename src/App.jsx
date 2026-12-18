@@ -5,6 +5,7 @@ import { BootError, Setup, Waiting, Welcome } from './screens/Start';
 import Home from './screens/Home';
 import Game from './screens/Game';
 import Daily from './screens/Daily';
+import Chat from './screens/Chat';
 import Journal from './screens/Journal';
 import Notes from './screens/Notes';
 import Timeline, { Dreams } from './screens/Timeline';
@@ -21,6 +22,7 @@ function Screen() {
   switch (nav.name) {
     case 'game': return <Game id={nav.arg} />;
     case 'daily': return <Daily />;
+    case 'chat': return <Chat />;
     case 'journal': return <Journal />;
     case 'notes': return <Notes />;
     case 'timeline': return <Timeline />;
