@@ -55,13 +55,36 @@ export function tpl(s, ctx) {
     .replace(/\[([^[\]|]*)\|([^[\]]*)\]/g, (_, a, b) => (ctx.pg === 'f' ? b : a));
 }
 
-export function question(game, qi) {
+// edits made inside the app (by either player) sit on top of the built-in bank
+let OVR = {};
+export function setOverrides(o) { OVR = o; }
+export const qKey = qi => (typeof qi === 'number' ? 'b' + qi : String(qi));
+export const isCustom = qi => typeof qi === 'string' && qi.startsWith('c-');
+
+export function question(game, qi, { withDeleted = false } = {}) {
+  const o = OVR[game]?.[qKey(qi)];
+  if (isCustom(qi)) {
+    if (!o || (o.deleted && !withDeleted)) return null;
+    return { game, qi, key: qi, level: o.level || 1, topic: game === 'g6' ? 'love' : 'any', dir: o.dir || 'r', ar: o.ar, en: o.en || o.ar, options: o.options, custom: true, deleted: !!o.deleted };
+  }
   const r = BANK[game]?.[qi];
   if (!r) return null;
-  const q = { game, qi, level: r[0], topic: r[1], ar: r[2], en: r[3] };
+  const q = { game, qi, key: 'b' + qi, level: r[0], topic: r[1], ar: r[2], en: r[3] };
   if (game === 'g6') { q.dir = r[1]; q.topic = 'love'; q.options = r[4]; }
   else if (r[4]) q.options = r[4];
+  if (o) {
+    if (o.deleted) { if (!withDeleted) return null; q.deleted = true; }
+    else Object.assign(q, { level: o.level || q.level, ar: o.ar, en: o.en || o.ar, options: o.options || q.options, dir: o.dir || q.dir, edited: true });
+  }
   return q;
+}
+
+// every playable question of a game (built-in + added, minus deleted)
+export function allQuestions(game) {
+  const out = [];
+  BANK[game].forEach((_, i) => { const q = question(game, i); if (q) out.push(q); });
+  Object.keys(OVR[game] || {}).filter(isCustom).forEach(k => { const q = question(game, k); if (q) out.push(q); });
+  return out;
 }
 
 // seeded random so both phones compute the same thing
@@ -78,7 +101,6 @@ export function shuffle(arr, seed) {
 
 // pick a question: chosen level or a mixed mode that slowly goes deeper
 export function pickQuestion(game, level, used = [], played = 0) {
-  const bank = BANK[game];
   let lv = level;
   if (level === 'mix') {
     const base = Math.min(5, 1 + Math.floor(played / 3));
@@ -86,9 +108,12 @@ export function pickQuestion(game, level, used = [], played = 0) {
     lv = Math.max(1, Math.min(5, roll < 0.6 ? base : roll < 0.85 ? base - 1 : base + 1));
   }
   const usedSet = new Set(used);
-  let pool = bank.map((r, i) => i).filter(i => bank[i][0] === lv && !usedSet.has(i));
-  if (!pool.length) pool = bank.map((r, i) => i).filter(i => bank[i][0] === lv);
-  return pool[Math.floor(Math.random() * pool.length)];
+  const all = allQuestions(game);
+  let pool = all.filter(q => q.level === lv && !usedSet.has(q.qi));
+  if (!pool.length) pool = all.filter(q => q.level === lv);
+  if (!pool.length) pool = all.filter(q => !usedSet.has(q.qi));
+  if (!pool.length) pool = all;
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)].qi : 0;
 }
 
 export function followups(topic, seed, n = 3) {

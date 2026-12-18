@@ -6,6 +6,7 @@ import Home from './screens/Home';
 import Game from './screens/Game';
 import Daily from './screens/Daily';
 import Chat from './screens/Chat';
+import Bank from './screens/Bank';
 import Journal from './screens/Journal';
 import Notes from './screens/Notes';
 import Timeline, { Dreams } from './screens/Timeline';
@@ -23,6 +24,7 @@ function Screen() {
     case 'game': return <Game id={nav.arg} />;
     case 'daily': return <Daily />;
     case 'chat': return <Chat />;
+    case 'bank': return <Bank game={nav.arg} />;
     case 'journal': return <Journal />;
     case 'notes': return <Notes />;
     case 'timeline': return <Timeline />;

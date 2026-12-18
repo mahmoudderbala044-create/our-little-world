@@ -1,8 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { api, load, save } from '../lib/backend';
-import { BANK, EXTRAS, JOURNAL_CATS, LOVE_LANGS, PLAYERS, followups, gameById, levelNames, other, question, shuffle, todayStr } from '../lib/content';
+import { BANK, EXTRAS, JOURNAL_CATS, LOVE_LANGS, PLAYERS, allQuestions, followups, gameById, levelNames, other, question, shuffle, todayStr } from '../lib/content';
 import { stepInfo, useRounds, useWorld } from '../store';
 import { Envelope, Icon, Modal, TopBar } from '../ui';
+import { QuestionEditor, useDeleteQuestion } from './Bank';
 
 const FRESH = 3 * 3600e3;
 
@@ -170,7 +171,7 @@ function Intro({ g }) {
       <div className="intro-hero" style={{ '--h1': g.hue[0], '--h2': g.hue[1] }}>
         <span className="gt-icon big"><Icon name={g.id} size={44} /></span>
         <p>{lang === 'ar' ? g.sar : g.sen}</p>
-        <small>{BANK[g.id].length} {t('questions')}</small>
+        <small>{allQuestions(g.id).length} {t('questions')}</small>
       </div>
       {elsewhere && (
         <div className="notice">
@@ -178,6 +179,7 @@ function Intro({ g }) {
           <button className="link" onClick={() => go('game', elsewhere.id)}>{t('goThere')}</button>
         </div>
       )}
+      <button className="btn ghost" onClick={() => go('bank', g.id)}><Icon name="journal" size={18} /> {t('allQuestions')}</button>
       <h3 className="section-title">{t('level')}</h3>
       <div className="levels">
         <button className={'lvl ' + (level === 'mix' ? 'on' : '')} onClick={() => setLevel('mix')}>✦ {t('mix')}</button>
@@ -198,7 +200,10 @@ function Intro({ g }) {
 function Round({ g, round }) {
   const W = useWorld();
   const { me, partner, t, tx, ctx, lang, name, answer, startRound, nextStep, items, addItem, deleteItem, showToast, go, motion } = W;
-  const q = question(round.game, round.qi);
+  const q = question(round.game, round.qi) || question(round.game, round.qi, { withDeleted: true }) || { level: 1, topic: 'any', ar: '…', en: '…', missing: true };
+  const [qEdit, setQEdit] = useState(false);
+  const [qDel, setQDel] = useState(false);
+  const delQ = useDeleteQuestion();
   const stepId = `${round.id}:${round.step}`;
   const data = useRounds([stepId]);
   const s = stepInfo(data, stepId, me, partner);
@@ -264,6 +269,13 @@ function Round({ g, round }) {
           {mode === 'guess' && <span className={'chip ' + lead}>{t('aboutName', { name: name(lead) })}</span>}
         </div>
         <p className="q-text">{prompt}</p>
+        {!q.missing && !q.deleted && (
+          <div className="q-tools">
+            <button className="icon-btn" aria-label={t('qEdit')} title={t('qEdit')} onClick={() => setQEdit(true)}><Icon name="edit" size={18} /></button>
+            <button className="icon-btn" aria-label={t('qDelete')} title={t('qDelete')} onClick={() => setQDel(true)}><Icon name="trash" size={18} /></button>
+          </div>
+        )}
+        {q.deleted && <p className="q-role">{t('qWasDeleted')}</p>}
         {role && <p className="q-role">{role}</p>}
       </div>
 
@@ -310,6 +322,15 @@ function Round({ g, round }) {
         </section>
       )}
       <SaveDiscovery open={!!disc} onClose={() => setDisc(null)} {...(disc || {})} />
+      {qEdit && <QuestionEditor game={g.id} q={q} onClose={() => setQEdit(false)} />}
+      <Modal open={qDel} onClose={() => setQDel(false)} title={t('qDelete')}>
+        <p>{qText}</p>
+        <p className="muted small">{t('qDeleteHint')}</p>
+        <div className="row">
+          <button className="btn danger" onClick={async () => { await delQ(g.id, q); setQDel(false); if (!s.revealed) next(); }}>{t('yesDelete')}</button>
+          <button className="btn ghost" onClick={() => setQDel(false)}>{t('cancel')}</button>
+        </div>
+      </Modal>
     </main>
   );
 }

@@ -371,3 +371,12 @@ textarea{line-height:1.7}
 .chat-send{width:46px;height:46px;flex:none;border-radius:50%;border:0;background:linear-gradient(135deg,var(--rose),var(--plum));color:#fff;display:grid;place-items:center}
 :dir(rtl) .chat-send svg{transform:scaleX(-1)}
 .app:has(.page.chat) .music-btn{bottom:calc(178px + env(safe-area-inset-bottom))}
+
+/* question bank */
+.q-tools{display:flex;gap:2px;justify-content:flex-end;margin-top:6px;opacity:.75}
+.bank-search{margin:8px 0}
+.bank-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:8px}
+.bank-list li{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 14px}
+.bank-list li p{margin:2px 0;font-size:16px}
+.bank-list li small{color:var(--rose);font-size:12px}
+.bank-tools{display:flex;flex-direction:column}

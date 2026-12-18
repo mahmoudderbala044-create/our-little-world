@@ -1,6 +1,6 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { api, configured, connect, ensureAuth, load, save } from './lib/backend';
-import { BANK, PLAYERS, gameById, other, pickQuestion, tpl, uid } from './lib/content';
+import { BANK, PLAYERS, gameById, other, pickQuestion, setOverrides, tpl, uid } from './lib/content';
 import { STR } from './lib/i18n';
 
 const Ctx = createContext(null);
@@ -46,6 +46,12 @@ export function WorldProvider({ children }) {
   const rsRef = useRef(rs);
   rsRef.current = rs;
 
+  useMemo(() => {
+    const o = {};
+    items.filter(i => i.kind === 'msg' && i.ref === 'qedit').sort((a, b) => (a.created_at > b.created_at ? 1 : -1))
+      .forEach(i => { (o[i.data.game] ||= {})[i.data.key] = i.data; });
+    setOverrides(o);
+  }, [items]);
   const me = session?.player || null;
   const partner = me ? other(me) : null;
   const room = session?.roomId;
@@ -256,6 +262,7 @@ export function WorldProvider({ children }) {
       const prevLead = s.lead?.[gameId];
       const lead = needsLead ? opts.lead || (prevLead ? other(prevLead) : me) : null;
       const cap = Math.floor(BANK[gameId].length * 0.6);
+      if (qi == null) return null;
       made = { id: uid(), game: gameId, qi, level, step: 0, lead, startedBy: me, at: Date.now(), seed: uid() };
       return {
         ...s, round: made,

@@ -98,6 +98,7 @@ export function Favorites() {
       <ul className="fav-list">
         {uniq.map(f => {
           const q = question(f.data.game, f.data.qi), g = gameById(f.data.game);
+          if (!q) return null;
           return (
             <li key={f.id}>
               <small>{g[lang]}</small>
